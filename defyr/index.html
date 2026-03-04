@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Defyr — Define Anything</title>
+  <meta name="description" content="Defyr — search definitions of any word, phrase or concept. Sourced from real references worldwide."/>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3664866243884860" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0a0a0f;--surface:#111118;--card:#16161f;--border:#1e1e2e;
+      --ink:#e8e6f0;--muted:#4a4860;--muted2:#6a6880;
+      --accent:#7c3aed;--accent-glow:rgba(124,58,237,0.3);--green:#10b981;--red:#ef4444;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+    body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 20% 20%,rgba(124,58,237,0.08) 0%,transparent 60%),radial-gradient(ellipse 40% 60% at 80% 80%,rgba(16,185,129,0.05) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+    .topbar{width:100%;border-bottom:1px solid var(--border);display:flex;justify-content:center;position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.9);backdrop-filter:blur(12px)}
+    .topbar-inner{width:100%;max-width:900px;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .logo-small{font-family:'Instrument Serif',serif;font-size:1.2rem;font-style:italic;color:var(--ink)}
+    .logo-small span{color:var(--accent)}
+    .topbar-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .social-link{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted2);text-decoration:none;padding:5px 10px;border:1px solid var(--border);transition:all 0.15s}
+    .social-link:hover{color:var(--ink);border-color:var(--muted2)}
+    .support-btn-top{font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:#fff;background:var(--accent);padding:6px 14px;text-decoration:none;transition:opacity 0.15s}
+    .support-btn-top:hover{opacity:0.85}
+
+    .hero{width:100%;max-width:900px;padding:80px 24px 0;position:relative;z-index:1;text-align:center}
+    .wordmark{font-family:'Instrument Serif',serif;font-size:clamp(4rem,12vw,8rem);font-style:italic;line-height:0.9;color:var(--ink);letter-spacing:-0.02em}
+    .wordmark span{color:transparent;-webkit-text-stroke:2px var(--accent);filter:drop-shadow(0 0 20px var(--accent-glow))}
+    .tagline{font-size:0.8rem;color:var(--muted2);letter-spacing:0.16em;text-transform:uppercase;margin-top:20px;line-height:1.8}
+
+    .wotd-strip{width:100%;max-width:900px;padding:24px;position:relative;z-index:1;margin-top:40px}
+    .wotd-inner{background:var(--card);border:1px solid var(--border);padding:20px 24px;display:flex;align-items:center;gap:20px;cursor:pointer;transition:border-color 0.2s;flex-wrap:wrap}
+    .wotd-inner:hover{border-color:var(--accent)}
+    .wotd-badge{font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);white-space:nowrap;padding:4px 10px;border:1px solid var(--accent);flex-shrink:0}
+    .wotd-text{flex:1;min-width:0}
+    .wotd-word-text{font-family:'Instrument Serif',serif;font-size:1.3rem;font-style:italic;color:var(--ink)}
+    .wotd-def-text{font-size:0.75rem;color:var(--muted2);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .wotd-arrow{color:var(--muted);font-size:1rem;flex-shrink:0}
+
+    .search-wrap{width:100%;max-width:900px;padding:0 24px;position:relative;z-index:1;margin-top:12px}
+    .search-box{display:flex;border:1px solid var(--border);background:var(--card);transition:border-color 0.2s,box-shadow 0.2s}
+    .search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+    input[type="text"]{flex:1;padding:20px 24px;font-family:'Space Grotesk',sans-serif;font-size:1.05rem;background:transparent;border:none;outline:none;color:var(--ink)}
+    input[type="text"]::placeholder{color:var(--muted)}
+    .search-submit{padding:20px 32px;background:var(--accent);color:#fff;border:none;font-family:'Space Grotesk',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;transition:opacity 0.2s;white-space:nowrap}
+    .search-submit:hover{opacity:0.85}
+
+    .below-search{width:100%;max-width:900px;padding:12px 24px 0;position:relative;z-index:1}
+    .chip-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .chip-label{font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+    .chip{font-size:0.65rem;padding:4px 12px;border:1px solid var(--border);background:transparent;color:var(--muted2);cursor:pointer;transition:all 0.15s}
+    .chip:hover{border-color:var(--accent);color:var(--accent)}
+    .chip.history{border-style:dashed}
+    .clear-link{font-size:0.58rem;color:var(--muted);cursor:pointer;text-decoration:underline;margin-left:4px}
+    .clear-link:hover{color:var(--red)}
+
+    .ad-wrap{width:100%;max-width:900px;padding:20px 24px 0;position:relative;z-index:1}
+
+    .results-wrap{width:100%;max-width:900px;padding:0 24px 100px;position:relative;z-index:1;margin-top:28px}
+    .spinner{display:none;align-items:center;gap:12px;color:var(--muted2);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase}
+    .spinner.on{display:flex}
+    .dots{display:flex;gap:4px}
+    .dots span{width:5px;height:5px;background:var(--accent);border-radius:50%;animation:blink 1s infinite}
+    .dots span:nth-child(2){animation-delay:.2s}
+    .dots span:nth-child(3){animation-delay:.4s}
+    @keyframes blink{0%,100%{opacity:.1}50%{opacity:1}}
+
+    .result-grid{display:grid;grid-template-columns:1fr 280px;gap:16px;animation:up .4s ease}
+    @media(max-width:700px){.result-grid{grid-template-columns:1fr}}
+    @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+    .def-card{background:var(--card);border:1px solid var(--border);padding:32px;position:relative;overflow:hidden}
+    .def-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--green))}
+    .def-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+    .def-term{font-family:'Instrument Serif',serif;font-size:2.4rem;font-style:italic;color:var(--ink);line-height:1}
+    .def-pos{font-size:0.6rem;color:var(--accent);letter-spacing:0.18em;text-transform:uppercase;margin-top:8px}
+    .copy-def-btn{font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;padding:7px 14px;border:1px solid var(--border);background:transparent;color:var(--muted2);cursor:pointer;transition:all 0.15s;white-space:nowrap;flex-shrink:0}
+    .copy-def-btn:hover{border-color:var(--green);color:var(--green)}
+    .copy-def-btn.ok{border-color:var(--green);color:var(--green)}
+    .def-bar{width:36px;height:2px;background:linear-gradient(90deg,var(--accent),var(--green));margin:20px 0}
+    .def-text{font-size:0.95rem;line-height:1.9;color:#c8c6d8}
+    .def-example{margin-top:20px;padding:14px 18px;border-left:2px solid var(--accent);background:rgba(124,58,237,0.05);font-style:italic;font-size:0.85rem;color:var(--muted2);line-height:1.7}
+    .def-example-label{font-style:normal;font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+    .speak-btn{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;padding:7px 14px;border:1px solid var(--border);background:transparent;color:var(--muted2);cursor:pointer;transition:all 0.15s}
+    .speak-btn:hover{border-color:var(--green);color:var(--green)}
+    .related-sec{margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+    .sec-label{font-size:0.58rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+    .related-row{display:flex;flex-wrap:wrap;gap:6px}
+    .related-chip{font-size:0.65rem;padding:5px 12px;border:1px solid var(--border);background:transparent;color:var(--muted2);cursor:pointer;transition:all 0.15s}
+    .related-chip:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+    .sources-sec{margin-top:20px;padding-top:18px;border-top:1px solid var(--border)}
+    a.src-tag{display:inline-block;font-size:0.62rem;padding:4px 11px;margin:3px 3px 3px 0;border:1px solid var(--border);color:var(--muted2);text-decoration:none;transition:all 0.15s}
+    a.src-tag:hover{border-color:var(--green);color:var(--green)}
+
+    .sidebar{display:flex;flex-direction:column;gap:12px}
+    .side-box{background:var(--card);border:1px solid var(--border);padding:18px}
+    .side-box.accent-box{border-color:var(--accent);background:rgba(124,58,237,0.06)}
+    .share-row{display:flex;flex-direction:column;gap:6px}
+    .share-link{display:block;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;padding:9px 12px;border:1px solid var(--border);background:transparent;color:var(--muted2);cursor:pointer;text-align:left;text-decoration:none;transition:all 0.15s}
+    .share-link:hover{border-color:var(--ink);color:var(--ink)}
+    .support-p{font-size:0.68rem;color:var(--muted2);line-height:1.7;margin-bottom:12px}
+    .support-link{display:block;width:100%;text-align:center;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;padding:11px;background:var(--accent);color:#fff;text-decoration:none;border:none;cursor:pointer;transition:opacity 0.15s}
+    .support-link:hover{opacity:0.85}
+
+    .err{color:var(--red);font-size:0.85rem;margin-top:16px;letter-spacing:0.04em}
+
+    footer{width:100%;border-top:1px solid var(--border);background:var(--surface);display:flex;justify-content:center;margin-top:auto}
+    .footer-in{width:100%;max-width:900px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+    .footer-left{font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+    .footer-socials{display:flex;gap:6px;flex-wrap:wrap}
+    .footer-soc{font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted2);text-decoration:none;padding:4px 9px;border:1px solid var(--border);transition:all 0.15s}
+    .footer-soc:hover{color:var(--ink);border-color:var(--muted2)}
+    .footer-bmc{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:#fff;background:var(--accent);padding:6px 14px;text-decoration:none;transition:opacity 0.15s}
+    .footer-bmc:hover{opacity:0.85}
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo-small">De<span>f</span>yr</div>
+    <div class="topbar-right">
+      <a class="social-link" href="https://tiktok.com/@tofatrending" target="_blank" rel="noopener">TikTok</a>
+      <a class="social-link" href="https://instagram.com/tofaadeks" target="_blank" rel="noopener">Instagram</a>
+      <a class="social-link" href="https://twitter.com/shehatestofa" target="_blank" rel="noopener">Twitter</a>
+      <a class="support-btn-top" href="https://buymeacoffee.com/YOUR-USERNAME" target="_blank" rel="noopener">☕ Support</a>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wordmark">De<span>f</span>yr</div>
+  <div class="tagline">Define anything. Every word. Every concept.<br>Sourced from real references worldwide.</div>
+</div>
+
+<div class="wotd-strip">
+  <div class="wotd-inner" onclick="loadWotdResult()">
+    <div class="wotd-badge">☀ Word of the Day</div>
+    <div class="wotd-text">
+      <div class="wotd-word-text" id="wotdWord">Loading…</div>
+      <div class="wotd-def-text" id="wotdDef"></div>
+    </div>
+    <div class="wotd-arrow">→</div>
+  </div>
+</div>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <input type="text" id="query" placeholder="Type any word, phrase or concept…" autocomplete="off"/>
+    <button class="search-submit" onclick="doSearch()">Define →</button>
+  </div>
+</div>
+
+<div class="below-search">
+  <div class="chip-row" id="histRow" style="display:none">
+    <span class="chip-label">Recent:</span>
+    <div id="histPills"></div>
+    <span class="clear-link" onclick="clearHist()">clear</span>
+  </div>
+  <div class="chip-row">
+    <span class="chip-label">Try:</span>
+    <div class="chip" onclick="tryEx('Apophenia')">Apophenia</div>
+    <div class="chip" onclick="tryEx('Saudade')">Saudade</div>
+    <div class="chip" onclick="tryEx('Dark matter')">Dark matter</div>
+    <div class="chip" onclick="tryEx('Schadenfreude')">Schadenfreude</div>
+    <div class="chip" onclick="tryEx('Neuroplasticity')">Neuroplasticity</div>
+    <div class="chip" onclick="tryEx('Mise en place')">Mise en place</div>
+  </div>
+</div>
+
+<div class="ad-wrap">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3664866243884860" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<div class="results-wrap">
+  <div class="spinner" id="spinner"><div class="dots"><span></span><span></span><span></span></div>Searching sources…</div>
+  <div id="result"></div>
+</div>
+
+<footer>
+  <div class="footer-in">
+    <span class="footer-left">© 2026 Defyr — Free · Sourced · Real</span>
+    <div class="footer-socials">
+      <a class="footer-soc" href="https://tiktok.com/@tofatrending" target="_blank" rel="noopener">TikTok</a>
+      <a class="footer-soc" href="https://instagram.com/tofaadeks" target="_blank" rel="noopener">Instagram</a>
+      <a class="footer-soc" href="https://twitter.com/shehatestofa" target="_blank" rel="noopener">Twitter</a>
+    </div>
+    <a class="footer-bmc" href="https://buymeacoffee.com/YOUR-USERNAME" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+  </div>
+</footer>
+
+<script>
+const input = document.getElementById('query');
+input.addEventListener('keydown', e=>{ if(e.key==='Enter') doSearch(); });
+function tryEx(t){ input.value=t; doSearch(); }
+
+// History
+let hist = JSON.parse(localStorage.getItem('defyr_hist')||'[]');
+function saveHist(t){ hist=[t,...hist.filter(h=>h!==t)].slice(0,6); localStorage.setItem('defyr_hist',JSON.stringify(hist)); renderHist(); }
+function renderHist(){
+  const row=document.getElementById('histRow'), pills=document.getElementById('histPills');
+  if(!hist.length){row.style.display='none';return;}
+  row.style.display='flex';
+  pills.innerHTML=hist.map(h=>`<div class="chip history" onclick="tryEx('${h.replace(/'/g,"\\'")}')">${h}</div>`).join('');
+}
+function clearHist(){ hist=[]; localStorage.setItem('defyr_hist','[]'); renderHist(); }
+renderHist();
+
+// Word of the day
+let wotdData=null;
+async function loadWotd(){
+  const today=new Date().toDateString();
+  const cached=localStorage.getItem('defyr_wotd');
+  if(cached){ const p=JSON.parse(cached); if(p.date===today){ wotdData=p.data; showWotd(wotdData); return; } }
+  try{
+    const res=await fetch('/.netlify/functions/define',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'wotd'})});
+    const data=await res.json();
+    if(data.ok){ wotdData=data.result; localStorage.setItem('defyr_wotd',JSON.stringify({date:today,data:wotdData})); showWotd(wotdData); }
+    else{ document.getElementById('wotdWord').textContent='Could not load word of the day.'; }
+  }catch(e){ document.getElementById('wotdWord').textContent='Could not load word of the day.'; }
+}
+function showWotd(d){ document.getElementById('wotdWord').textContent=d.term+' — '+d.pos; document.getElementById('wotdDef').textContent=d.definition; }
+function loadWotdResult(){ if(!wotdData)return; input.value=wotdData.term; renderResult(wotdData); window.scrollTo({top:document.getElementById('result').offsetTop-80,behavior:'smooth'}); }
+loadWotd();
+
+// Search
+async function doSearch(){
+  const term=input.value.trim();
+  if(!term)return;
+  saveHist(term);
+  document.getElementById('spinner').classList.add('on');
+  document.getElementById('result').innerHTML='';
+  try{
+    const res=await fetch('/.netlify/functions/define',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({term})});
+    const data=await res.json();
+    document.getElementById('spinner').classList.remove('on');
+    if(data.ok){ renderResult(data.result); }
+    else{ document.getElementById('result').innerHTML='<div class="err">Could not retrieve definition. Please try again.</div>'; }
+  }catch(err){
+    document.getElementById('spinner').classList.remove('on');
+    document.getElementById('result').innerHTML='<div class="err">Could not retrieve definition. Please try again.</div>';
+  }
+}
+
+function renderResult(p){
+  const safe=s=>(s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;');
+  const srcTags=(p.sources||[]).map(s=>`<a class="src-tag" href="${s.url}" target="_blank" rel="noopener">${s.name} ↗</a>`).join('');
+  const relChips=(p.related||[]).map(w=>`<div class="related-chip" onclick="tryEx('${safe(w)}')">${w}</div>`).join('');
+  const shareText=encodeURIComponent('"'+p.term+'" — '+(p.definition||'').slice(0,100)+'… | via Defyr');
+  const shareURL=encodeURIComponent(window.location.href);
+  document.getElementById('result').innerHTML=`
+  <div class="result-grid">
+    <div class="def-card">
+      <div class="def-header">
+        <div><div class="def-term">${p.term}</div><div class="def-pos">${p.pos}</div></div>
+        <button class="copy-def-btn" id="copyBtn" onclick="copyDef('${safe(p.term)}','${safe(p.definition||'')}')">Copy</button>
+      </div>
+      <div class="def-bar"></div>
+      <div class="def-text">${p.definition}</div>
+      ${p.example?`<div class="def-example"><div class="def-example-label">Example</div>"${p.example}"</div>`:''}
+      <button class="speak-btn" onclick="speak('${safe(p.term)}')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg>
+        Pronounce
+      </button>
+      ${relChips?`<div class="related-sec"><div class="sec-label">Related words</div><div class="related-row">${relChips}</div></div>`:''}
+      <div class="sources-sec"><div class="sec-label">Found in</div>${srcTags}</div>
+    </div>
+    <div class="sidebar">
+      <div class="side-box">
+        <div class="sec-label" style="margin-bottom:12px">Share</div>
+        <div class="share-row">
+          <a class="share-link" href="https://twitter.com/intent/tweet?text=${shareText}" target="_blank" rel="noopener">→ Twitter / X</a>
+          <a class="share-link" href="https://www.reddit.com/submit?url=${shareURL}&title=${shareText}" target="_blank" rel="noopener">→ Reddit</a>
+          <button class="share-link" onclick="copyLink()">→ Copy link</button>
+        </div>
+      </div>
+      <div class="side-box accent-box">
+        <div class="sec-label" style="margin-bottom:10px">Support Defyr</div>
+        <div class="support-p">Defyr is free forever. If it helped, buy me a coffee ☕</div>
+        <a class="support-link" href="https://buymeacoffee.com/YOUR-USERNAME" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+      </div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3664866243884860" data-ad-slot="auto" data-ad-format="auto"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>
+    </div>
+  </div>`;
+}
+
+function copyDef(term,def){ const btn=document.getElementById('copyBtn'); navigator.clipboard.writeText(term+': '+def).then(()=>{ btn.textContent='Copied!'; btn.classList.add('ok'); setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('ok');},2000); }); }
+function speak(t){ if('speechSynthesis' in window){ const u=new SpeechSynthesisUtterance(t); u.rate=0.85; speechSynthesis.speak(u); } }
+function copyLink(){ navigator.clipboard.writeText(window.location.href).then(()=>alert('Link copied!')); }
+</script>
+</body>
+</html>
